@@ -13,6 +13,7 @@ import { Aviso, BotaoAcao, Carregando, Selo, Titulo, tabela, ui } from '../compo
 import {
   cancelar,
   confirmar,
+  excluir,
   marcarIsento,
   marcarPago,
   marcarPendente,
@@ -251,6 +252,12 @@ async function Conteudo({ searchParams }: { searchParams: SP }) {
                         rotulo="Pagamento pendente"
                       />
                     )}
+                    <BotaoAcao
+                      acao={excluir.bind(null, a.id)}
+                      rotulo="Excluir"
+                      tom="vermelho"
+                      confirmar="Excluir este agendamento definitivamente? Essa ação não pode ser desfeita e ele sai também do financeiro e dos relatórios."
+                    />
                   </div>
                 </td>
               </tr>
